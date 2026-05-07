@@ -1,0 +1,42 @@
+<div class="cart-container">
+  <h2>🛒 Tu Carrito</h2>
+  
+  @if (cart.length === 0) {
+    <div class="empty-cart">
+      <p>Tu carrito está vacío.</p>
+      <a routerLink="/menu" class="btn-primary">Ir al Menú</a>
+    </div>
+  } @else {
+    <div class="cart-grid">
+      <div class="cart-items">
+        @for (item of cart; track item.id) {
+          <div class="cart-item">
+            <div class="item-image">
+              <img [src]="item.image" alt="{{ item.name }}">
+            </div>
+            <div class="item-details">
+              <h4>{{ item.name }}</h4>
+              <p class="item-price">${{ item.price }}</p>
+              <div class="qty-control">
+                <button (click)="updateQty(item.id, item.quantity - 1)">-</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="updateQty(item.id, item.quantity + 1)">+</button>
+                <button class="remove-btn" (click)="remove(item.id)">🗑️ Eliminar</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+      
+      <div class="cart-summary">
+        <h4>Resumen del Pedido</h4>
+        <div class="summary-row"><span>Subtotal</span> <span>${{ total }}</span></div>
+        <div class="summary-row"><span>Envío</span> <span class="free">Gratis</span></div>
+        <hr>
+        <div class="summary-row total"><span>Total</span> <span>${{ total }}</span></div>
+        <button class="checkout-btn" (click)="checkout()">Pagar Ahora</button>
+        <button class="clear-btn" (click)="clear()">Vaciar Carrito</button>
+      </div>
+    </div>
+  }
+</div>

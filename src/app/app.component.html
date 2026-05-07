@@ -1,0 +1,239 @@
+﻿<!-- === NAVBAR === -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo" (click)="navigateTo('home')" style="cursor: pointer;">
+
+      <h2>BiteBlitz</h2>
+    </div>
+    <div class="nav-menu">
+      <a (click)="navigateTo('home')" [class.active]="currentPage === 'home'">Inicio</a>
+      <a (click)="navigateTo('menu')" [class.active]="currentPage === 'menu'">Menú</a>
+      <a (click)="navigateTo('cart')" [class.active]="currentPage === 'cart'" class="cart-link">
+        🛒 <span class="cart-count">{{ cartItems.length }}</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- === VISTA HOME === -->
+@if (currentPage === 'home') {
+  <div class="view-container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Delicious Foods</h1>
+        <p class="hero-text">COMIENZA TU DÍA CON LA MEZCLA PERFECTA — CAFÉ ARTESANAL, AMBIENTE ACOGEDOR Y MOMENTOS QUE VALE LA PENA DISFRUTAR.</p>
+        <img [src]="heroImage" alt="Pizza flotando" class="hero-img">
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="featured" id="featured">
+      <h2 class="section-title">Platillos Destacados y Populares de esta Semana</h2>
+      <p class="section-description">Desde comidas gourmet hasta comida reconfortante, elige exactamente lo que deseas.</p>
+      
+      <div class="featured-grid">
+        @for (dish of featuredDishes; track dish.id) {
+          <div class="featured-card">
+            <div class="card-image-wrapper">
+              <img [src]="dish.image" alt="{{ dish.name }}" class="food-img" loading="lazy">
+            </div>
+            <h3>{{ dish.name }}</h3>
+            <p class="price">${{ dish.price }}</p>
+            <button class="add-to-cart" (click)="addToCart(dish)">Agregar al Carrito</button>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <h2 class="section-title">Llevando Sabor a Tu Puerta</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3> Promociones y Descuentos</h3>
+          <p>¡Ahorra mucho con las promociones exclusivas de FoodDelivery!</p>
+        </div>
+        <div class="service-card">
+          <h3> Pedido para entrega o recogida</h3>
+          <p>Recibe actualizaciones sobre la preparación, envío y tiempo estimado de entrega.</p>
+        </div>
+        <div class="service-card">
+          <h3> Países donde entregamos</h3>
+          <p>Programa pedidos para más tarde y evita filas.</p>
+          <button class="order-btn" (click)="navigateTo('menu')">Ordenar Ahora</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular -->
+    <section class="popular-dishes" id="popular">
+      <h2 class="section-title">Descubre Sabores, Entregados. ¡Ordena Tu Festín!</h2>
+      <div class="dishes-grid">
+        @for (dish of popularDishes; track dish.id) {
+          <div class="dish-card">
+            <div class="dish-image">
+              <img [src]="dish.image" alt="{{ dish.name }}" class="food-img" loading="lazy">
+            </div>
+            <h3>{{ dish.name }}</h3>
+            <p class="restaurant">{{ dish.restaurant }}</p>
+            <p class="description">{{ dish.description }}</p>
+            <div class="price-section">
+              <span class="original-price">${{ dish.price }}</span>
+              <span class="discount-price">${{ dish.discount_price || dish.price }}</span>
+            </div>
+            <button class="order-btn" (click)="addToCart(dish)">Agregar al Carrito</button>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+}
+
+<!-- === VISTA MENÚ (CON BOTÓN AGREGAR PRODUCTO) === -->
+@if (currentPage === 'menu') {
+  <div class="view-container">
+    <div class="menu-container">
+      <div class="menu-header">
+        <h1 class="menu-title">Nuestro Menú</h1>
+        <!--  BOTÓN PARA AGREGAR PRODUCTO -->
+        <button class="btn-add-product" (click)="openAddProductModal()">➕ Agregar Producto</button>
+      </div>
+
+      <div class="menu-grid">
+        @for (product of allProducts; track product.id) {
+          <div class="product-card">
+            <div class="product-image">
+              <img [src]="product.image" alt="{{ product.name }}" loading="lazy">
+            </div>
+            <div class="product-body">
+              <h3>{{ product.name }}</h3>
+              <p class="restaurant">{{ product.restaurant }}</p>
+              <p class="desc">{{ product.description }}</p>
+              <div class="price-row">
+                <span class="price">${{ product.price }}</span>
+                @if (product.discount_price) {
+                  <span class="discount">${{ product.discount_price }}</span>
+                }
+              </div>
+              <button class="order-btn" (click)="addToCart(product)">Agregar al Carrito</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- === VISTA CARRITO === -->
+@if (currentPage === 'cart') {
+  <div class="view-container">
+    <div class="cart-container">
+      <h2>🛒 Tu Carrito</h2>
+      
+      @if (cartItems.length === 0) {
+        <div class="empty-cart">
+          <p>Tu carrito está vacío.</p>
+          <button class="btn-primary" (click)="navigateTo('menu')">Ir al Menú</button>
+        </div>
+      } @else {
+        <div class="cart-grid">
+          <div class="cart-items">
+            @for (item of cartItems; track item.id) {
+              <div class="cart-item">
+                <div class="item-image">
+                  <img [src]="item.image" alt="{{ item.name }}">
+                </div>
+                <div class="item-details">
+                  <h4>{{ item.name }}</h4>
+                  <p class="item-price">${{ item.price }}</p>
+                  <div class="qty-control">
+                    <button (click)="updateQuantity(item.id, item.quantity - 1)">-</button>
+                    <span>{{ item.quantity }}</span>
+                    <button (click)="updateQuantity(item.id, item.quantity + 1)">+</button>
+                    <button class="remove-btn" (click)="removeFromCart(item.id)">🗑️ Eliminar</button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+          
+          <div class="cart-summary">
+            <h4>Resumen del Pedido</h4>
+            <div class="summary-row"><span>Subtotal</span> <span>${{ cartTotal }}</span></div>
+            <div class="summary-row"><span>Envío</span> <span class="free">Gratis</span></div>
+            <hr>
+            <div class="summary-row total"><span>Total</span> <span>${{ cartTotal }}</span></div>
+            <button class="checkout-btn" (click)="checkout()">Pagar Ahora</button>
+            <button class="clear-btn" (click)="clearCart()">Vaciar Carrito</button>
+            <button class="back-btn" (click)="navigateTo('menu')">Seguir comprando</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<!-- === MODAL AGREGAR PRODUCTO (Formulario completo) === -->
+@if (showModal) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>➕ Agregar Nuevo Producto</h2>
+      <form (ngSubmit)="saveProduct()">
+        <div class="form-group">
+          <label>Nombre del plato *</label>
+          <input type="text" [(ngModel)]="newProduct.name" name="name" placeholder="Ej: Pizza Margarita" required>
+        </div>
+        <div class="form-group">
+          <label>Precio *</label>
+          <input type="number" [(ngModel)]="newProduct.price" name="price" placeholder="Ej: 15.99" required>
+        </div>
+        <div class="form-group">
+          <label>URL de la Imagen *</label>
+          <input type="text" [(ngModel)]="newProduct.image" name="image" placeholder="https://ejemplo.com/imagen.jpg" required>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea [(ngModel)]="newProduct.description" name="description" rows="2" placeholder="Ingredientes, preparación..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Restaurante</label>
+          <input type="text" [(ngModel)]="newProduct.restaurant" name="restaurant" placeholder="Ej: La Trattoria">
+        </div>
+        <div class="form-group">
+          <label>Precio con descuento (opcional)</label>
+          <input type="number" [(ngModel)]="newProduct.discount_price" name="discount_price" placeholder="Ej: 12.99">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="save-btn">Guardar Producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- === FOOTER GLOBAL === -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>🍕 BiteBlitz</h3>
+      <p>Comidas deliciosas, entregadas con amor.</p>
+    </div>
+    <div class="footer-links">
+      <div class="link-column">
+        <h4>Compañía</h4>
+        <ul>
+          <li (click)="navigateTo('home'); scrollTo('about')">Sobre Nosotros</li>
+          <li (click)="navigateTo('menu')">Menú</li>
+          <li (click)="navigateTo('home'); scrollTo('services')">Servicios</li>
+        </ul>
+      </div>
+      <div class="link-column">
+        <h4>Recursos</h4>
+        <ul><li>Términos</li><li>Privacidad</li><li>FAQ</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2025 BiteBlitz. Todos los derechos reservados.</div>
+</footer>

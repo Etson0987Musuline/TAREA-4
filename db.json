@@ -1,0 +1,38 @@
+﻿{
+  "featured_dishes": [
+    { "id": 1, "name": "Pizza Margherita", "category": "Destacado", "price": 12.99, "image": "" },
+    { "id": 2, "name": "Risotto de Espárragos", "category": "Destacado", "price": 15.99, "image": "" },
+    { "id": 3, "name": "Pizza Cuatro Quesos", "category": "Destacado", "price": 14.99, "image": "" },
+    { "id": 4, "name": "Ravioli de Limón", "category": "Destacado", "price": 16.99, "image": "" }
+  ],
+  "popular_dishes": [
+    { 
+      "id": 1, 
+      "name": "Kebab Especial", 
+      "restaurant": "Estambul • Doner Kebab", 
+      "description": "Perfecto para noches tranquilas y pensamientos profundos.", 
+      "price": 250.00, 
+      "discount_price": 80.00,
+      "image": ""
+    },
+    { 
+      "id": 2, 
+      "name": "Pasta al Sol", 
+      "restaurant": "Pasta • Comidas Perfectas", 
+      "description": "Brillante, vibrante e ideal para tu ritual matutino.", 
+      "price": 99.00, 
+      "discount_price": 84.00,
+      "image": ""
+    },
+    { 
+      "id": 3, 
+      "name": "Fideos Bella Napoli", 
+      "restaurant": "Bella • Napoli Noodles", 
+      "description": "Balanceado y suave – un favorito diario.", 
+      "price": 54.00, 
+      "discount_price": 63.00,
+      "image": ""
+    }
+  ],
+  "cart": []
+}
